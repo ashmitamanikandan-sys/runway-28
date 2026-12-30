@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Runway 28</title>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/takeoff-192.png">
+<link rel="apple-touch-icon" href="icons/takeoff-180.png">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Runway 28">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="city" aria-label="A glowing night city beside a river. Drag to look around."></canvas>
+
+<header id="top">
+  <p id="place"><b id="cityName">Runway 28</b><span id="when"></span></p>
+  <div>
+    <button class="ico" data-act="sound" id="soundBtn" aria-pressed="false" aria-label="City sound"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>
+    <button class="ico" data-act="settings" aria-label="Settings and backup"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h7M15 17h5"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="13" cy="17" r="2"/></svg></button>
+  </div>
+</header>
+
+<nav id="menu" aria-label="Places in the city">
+  <button data-go="schedule">Schedule</button><button data-go="today">Today</button><button data-go="tests">Tests</button><button data-go="chapters">Chapters</button><button data-go="mistakes">Mistakes</button><button data-go="marks">Marks</button>
+</nav>
+<button id="alert" hidden></button>
+
+<main id="panel" hidden tabindex="-1"></main>
+
+<div id="intro"><div><p id="greet"></p><blockquote id="line"></blockquote><cite id="src"></cite></div><p id="skip">Tap to skip</p></div>
+<div id="party" aria-live="polite"><strong></strong><span></span></div>
+<div id="toast" role="status"></div>
+<div id="sheet" hidden></div>
+
+<script src="lib/three.min.js"></script>
+<script src="lib/Reflector.js"></script>
+<script src="lib/CopyShader.js"></script>
+<script src="lib/LuminosityHighPassShader.js"></script>
+<script src="lib/EffectComposer.js"></script>
+<script src="lib/MaskPass.js"></script>
+<script src="lib/ShaderPass.js"></script>
+<script src="lib/RenderPass.js"></script>
+<script src="lib/UnrealBloomPass.js"></script>
+<script src="data.js"></script>
+<script src="plan.js"></script>
+<script src="flow.js"></script>
+<script src="trends.js"></script>
+<script src="policy.js"></script>
+<script src="city.js"></script>
+<script src="app.js"></script>
+<script>if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js');if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});</script>
+</body>
+</html>
